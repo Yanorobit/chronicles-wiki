@@ -25,9 +25,9 @@ button:disabled{opacity:.6;cursor:wait}#err{color:#f87171;min-height:20px;margin
   const progress = p => { $('fill').style.width = $('fill2').style.width = Math.round(p * 100) + '%'; };
   // Start the download at once, so it runs while the password is being typed.
   const data = (async () => {
-    const res = await fetch('data/wiki.bin?v=33930c62f138');
+    const res = await fetch('data/wiki.bin?v=f4f9fb48067c');
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const total = +res.headers.get('content-length') || 7460762;
+    const total = +res.headers.get('content-length') || 7494151;
     const reader = res.body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; progress(Math.min(got / total, 1)); }
     const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
